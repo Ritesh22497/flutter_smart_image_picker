@@ -1,7 +1,9 @@
 name: flutter_smart_image_picker
 description: "A customizable Flutter package for smart image picking, cropping, compression, resizing, multi-image selection, and Base64 conversion."
 version: 0.1.0
-homepage:
+homepage: https://github.com/ritesh22497/flutter_smart_image_picker
+repository: https://github.com/ritesh22497/flutter_smart_image_picker
+issue_tracker: https://github.com/ritesh22497/flutter_smart_image_picker/issues
 
 environment:
   sdk: ^3.7.0
