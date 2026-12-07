@@ -77,31 +77,39 @@ class SmartImageAspectRatio {
   final double ratioY;
 
   /// Creates a custom aspect ratio.
-  const SmartImageAspectRatio({
-    required this.ratioX,
-    required this.ratioY,
-  })  : assert(ratioX > 0, 'ratioX must be greater than 0'),
-        assert(ratioY > 0, 'ratioY must be greater than 0');
+  const SmartImageAspectRatio({required this.ratioX, required this.ratioY})
+    : assert(ratioX > 0, 'ratioX must be greater than 0'),
+      assert(ratioY > 0, 'ratioY must be greater than 0');
 
   /// 1:1 square aspect ratio (ideal for avatars).
-  static const SmartImageAspectRatio square =
-      SmartImageAspectRatio(ratioX: 1, ratioY: 1);
+  static const SmartImageAspectRatio square = SmartImageAspectRatio(
+    ratioX: 1,
+    ratioY: 1,
+  );
 
   /// 16:9 widescreen aspect ratio (ideal for banners, covers, and thumbnails).
-  static const SmartImageAspectRatio banner16x9 =
-      SmartImageAspectRatio(ratioX: 16, ratioY: 9);
+  static const SmartImageAspectRatio banner16x9 = SmartImageAspectRatio(
+    ratioX: 16,
+    ratioY: 9,
+  );
 
   /// 4:3 standard landscape aspect ratio.
-  static const SmartImageAspectRatio post4x3 =
-      SmartImageAspectRatio(ratioX: 4, ratioY: 3);
+  static const SmartImageAspectRatio post4x3 = SmartImageAspectRatio(
+    ratioX: 4,
+    ratioY: 3,
+  );
 
   /// 4:5 portrait feed aspect ratio.
-  static const SmartImageAspectRatio portrait4x5 =
-      SmartImageAspectRatio(ratioX: 4, ratioY: 5);
+  static const SmartImageAspectRatio portrait4x5 = SmartImageAspectRatio(
+    ratioX: 4,
+    ratioY: 5,
+  );
 
   /// 9:16 vertical story / short cover aspect ratio.
-  static const SmartImageAspectRatio story9x16 =
-      SmartImageAspectRatio(ratioX: 9, ratioY: 16);
+  static const SmartImageAspectRatio story9x16 = SmartImageAspectRatio(
+    ratioX: 9,
+    ratioY: 16,
+  );
 
   /// Computed numeric ratio (`ratioX / ratioY`).
   double get value => ratioX / ratioY;
@@ -157,11 +165,7 @@ class SmartImagePickerException implements Exception {
   final Object? cause;
 
   /// Creates a [SmartImagePickerException].
-  const SmartImagePickerException(
-    this.code,
-    this.message, {
-    this.cause,
-  });
+  const SmartImagePickerException(this.code, this.message, {this.cause});
 
   @override
   String toString() => 'SmartImagePickerException($code): $message';

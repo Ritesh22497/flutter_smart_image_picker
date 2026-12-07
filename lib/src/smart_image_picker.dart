@@ -27,9 +27,9 @@ class SmartImagePicker {
     ImageSourceAdapter? sourceAdapter,
     ImageCropAdapter? cropAdapter,
     ImageCompressAdapter? compressAdapter,
-  })  : _sourceAdapter = sourceAdapter ?? DeviceImageSourceAdapter(),
-        _cropAdapter = cropAdapter ?? DeviceImageCropAdapter(),
-        _compressAdapter = compressAdapter ?? DeviceImageCompressAdapter();
+  }) : _sourceAdapter = sourceAdapter ?? DeviceImageSourceAdapter(),
+       _cropAdapter = cropAdapter ?? DeviceImageCropAdapter(),
+       _compressAdapter = compressAdapter ?? DeviceImageCompressAdapter();
 
   static final SmartImagePicker _shared = SmartImagePicker();
 
@@ -55,8 +55,10 @@ class SmartImagePicker {
 
     if (effectiveConfig.onRequestPermission != null) {
       if (!context.mounted) return null;
-      final granted =
-          await effectiveConfig.onRequestPermission!(context, resolvedSource);
+      final granted = await effectiveConfig.onRequestPermission!(
+        context,
+        resolvedSource,
+      );
       if (!granted) {
         _emitError(
           effectiveConfig,
@@ -72,9 +74,10 @@ class SmartImagePicker {
     final XFile? picked;
     try {
       picked = await _sourceAdapter.pickImage(
-        source: resolvedSource == SmartImageSource.camera
-            ? ImageSource.camera
-            : ImageSource.gallery,
+        source:
+            resolvedSource == SmartImageSource.camera
+                ? ImageSource.camera
+                : ImageSource.gallery,
         imageQuality: effectiveConfig.initialPickQuality,
       );
     } catch (e) {
@@ -262,11 +265,7 @@ class SmartImagePicker {
     final effectiveConfig = (config ?? defaultConfig).copyWith(
       enableCompress: true,
     );
-    return _finalizeImage(
-      input,
-      config: effectiveConfig,
-      wasCropped: false,
-    );
+    return _finalizeImage(input, config: effectiveConfig, wasCropped: false);
   }
 
   /// Compresses and resizes a `dart:io` [File] and returns the output [File].
@@ -275,10 +274,7 @@ class SmartImagePicker {
     SmartImagePickerConfig? config,
   }) async {
     if (kIsWeb) return null;
-    final processed = await compressXFile(
-      XFile(file.path),
-      config: config,
-    );
+    final processed = await compressXFile(XFile(file.path), config: config);
     return processed?.file;
   }
 
@@ -345,9 +341,10 @@ class SmartImagePicker {
     }
 
     final mimeType = output.mimeType ?? config.outputFormat.mimeType;
-    final name = output.name.isNotEmpty
-        ? output.name
-        : 'image.${config.outputFormat.extension}';
+    final name =
+        output.name.isNotEmpty
+            ? output.name
+            : 'image.${config.outputFormat.extension}';
 
     return SmartPickedImage(
       xFile: output,
@@ -395,9 +392,10 @@ class SmartImagePicker {
       return null;
     }
 
-    final ratio = (aspectRatioX != null && aspectRatioY != null)
-        ? SmartImageAspectRatio(ratioX: aspectRatioX, ratioY: aspectRatioY)
-        : null;
+    final ratio =
+        (aspectRatioX != null && aspectRatioY != null)
+            ? SmartImageAspectRatio(ratioX: aspectRatioX, ratioY: aspectRatioY)
+            : null;
 
     final result = await _shared.pickImage(
       context,

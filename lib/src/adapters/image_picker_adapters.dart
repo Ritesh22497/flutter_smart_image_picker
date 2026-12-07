@@ -64,7 +64,7 @@ class DeviceImageSourceAdapter implements ImageSourceAdapter {
 
   /// Creates a [DeviceImageSourceAdapter].
   DeviceImageSourceAdapter({ImagePicker? picker})
-      : _picker = picker ?? ImagePicker();
+    : _picker = picker ?? ImagePicker();
 
   @override
   Future<XFile?> pickImage({
@@ -103,7 +103,7 @@ class DeviceImageCropAdapter implements ImageCropAdapter {
 
   /// Creates a [DeviceImageCropAdapter].
   DeviceImageCropAdapter({ImageCropper? cropper})
-      : _cropper = cropper ?? ImageCropper();
+    : _cropper = cropper ?? ImageCropper();
 
   @override
   Future<String?> cropImage({
@@ -112,19 +112,22 @@ class DeviceImageCropAdapter implements ImageCropAdapter {
     BuildContext? context,
   }) async {
     final ratio = config.resolvedAspectRatio;
-    final CropAspectRatio? finalAspectRatio = ratio != null
-        ? CropAspectRatio(ratioX: ratio.ratioX, ratioY: ratio.ratioY)
-        : null;
+    final CropAspectRatio? finalAspectRatio =
+        ratio != null
+            ? CropAspectRatio(ratioX: ratio.ratioX, ratioY: ratio.ratioY)
+            : null;
 
     final style = config.cropperStyle;
     final lockAspectRatio = style.lockAspectRatio ?? (finalAspectRatio != null);
-    final cropStyle = config.cropShape == ImageCropShape.circle
-        ? CropStyle.circle
-        : CropStyle.rectangle;
+    final cropStyle =
+        config.cropShape == ImageCropShape.circle
+            ? CropStyle.circle
+            : CropStyle.rectangle;
 
-    final compressFormat = config.outputFormat == SmartImageFormat.png
-        ? ImageCompressFormat.png
-        : ImageCompressFormat.jpg;
+    final compressFormat =
+        config.outputFormat == SmartImageFormat.png
+            ? ImageCompressFormat.png
+            : ImageCompressFormat.jpg;
 
     final uiSettings = <PlatformUiSettings>[
       AndroidUiSettings(
@@ -167,9 +170,8 @@ class DeviceImageCompressAdapter implements ImageCompressAdapter {
   int _counter = 0;
 
   /// Creates a [DeviceImageCompressAdapter].
-  DeviceImageCompressAdapter({
-    Future<Directory> Function()? tempDirProvider,
-  }) : _tempDirProvider = tempDirProvider ?? getTemporaryDirectory;
+  DeviceImageCompressAdapter({Future<Directory> Function()? tempDirProvider})
+    : _tempDirProvider = tempDirProvider ?? getTemporaryDirectory;
 
   @override
   Future<XFile?> compress({

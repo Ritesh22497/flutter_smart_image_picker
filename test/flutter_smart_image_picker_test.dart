@@ -154,86 +154,91 @@ void main() {
       );
     });
 
-    testWidgets('pickImage with ask opens bottom sheet, crops, and compresses',
-        (tester) async {
-      final rawFile = XFile.fromData(
-        _kSamplePngBytes,
-        name: 'raw.png',
-        mimeType: 'image/png',
-      );
-      final compressedFile = XFile.fromData(
-        _kSamplePngBytes,
-        name: 'final.jpg',
-        mimeType: 'image/jpeg',
-      );
-      sourceAdapter.nextSingle = rawFile;
-      cropAdapter.nextCroppedPath = '/tmp/cropped.png';
-      compressAdapter.nextCompressed = compressedFile;
+    testWidgets(
+      'pickImage with ask opens bottom sheet, crops, and compresses',
+      (tester) async {
+        final rawFile = XFile.fromData(
+          _kSamplePngBytes,
+          name: 'raw.png',
+          mimeType: 'image/png',
+        );
+        final compressedFile = XFile.fromData(
+          _kSamplePngBytes,
+          name: 'final.jpg',
+          mimeType: 'image/jpeg',
+        );
+        sourceAdapter.nextSingle = rawFile;
+        cropAdapter.nextCroppedPath = '/tmp/cropped.png';
+        compressAdapter.nextCompressed = compressedFile;
 
-      SmartPickedImage? pickedResult;
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  pickedResult = await picker.pickImage(
-                    context,
-                    config: SmartImagePickerConfig.avatar().copyWith(
-                      includeBytes: true,
+        SmartPickedImage? pickedResult;
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder:
+                  (context) => Scaffold(
+                    body: ElevatedButton(
+                      onPressed: () async {
+                        pickedResult = await picker.pickImage(
+                          context,
+                          config: SmartImagePickerConfig.avatar().copyWith(
+                            includeBytes: true,
+                          ),
+                        );
+                      },
+                      child: const Text('Pick'),
                     ),
-                  );
-                },
-                child: const Text('Pick'),
-              ),
+                  ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Pick'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Pick'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Choose Profile Photo'), findsOneWidget);
-      expect(find.text('Camera'), findsOneWidget);
-      expect(find.text('Gallery'), findsOneWidget);
+        expect(find.text('Choose Profile Photo'), findsOneWidget);
+        expect(find.text('Camera'), findsOneWidget);
+        expect(find.text('Gallery'), findsOneWidget);
 
-      await tester.tap(find.text('Gallery'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Gallery'));
+        await tester.pumpAndSettle();
 
-      expect(sourceAdapter.pickImageCalls, 1);
-      expect(sourceAdapter.lastSource, ImageSource.gallery);
-      expect(cropAdapter.cropCalls, 1);
-      expect(compressAdapter.compressCalls, 1);
-      expect(pickedResult, isNotNull);
-      expect(pickedResult!.wasCropped, isTrue);
-      expect(pickedResult!.wasCompressed, isTrue);
-      expect(pickedResult!.bytes, _kSamplePngBytes);
-    });
+        expect(sourceAdapter.pickImageCalls, 1);
+        expect(sourceAdapter.lastSource, ImageSource.gallery);
+        expect(cropAdapter.cropCalls, 1);
+        expect(compressAdapter.compressCalls, 1);
+        expect(pickedResult, isNotNull);
+        expect(pickedResult!.wasCropped, isTrue);
+        expect(pickedResult!.wasCompressed, isTrue);
+        expect(pickedResult!.bytes, _kSamplePngBytes);
+      },
+    );
 
-    testWidgets('aborts with permissionDenied when permission hook rejects',
-        (tester) async {
+    testWidgets('aborts with permissionDenied when permission hook rejects', (
+      tester,
+    ) async {
       SmartImagePickerException? capturedError;
       SmartPickedImage? result;
 
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  result = await picker.pickImage(
-                    context,
-                    source: SmartImageSource.camera,
-                    config: SmartImagePickerConfig(
-                      onRequestPermission: (_, __) async => false,
-                      onError: (err) => capturedError = err,
-                    ),
-                  );
-                },
-                child: const Text('Pick'),
-              ),
-            ),
+            builder:
+                (context) => Scaffold(
+                  body: ElevatedButton(
+                    onPressed: () async {
+                      result = await picker.pickImage(
+                        context,
+                        source: SmartImageSource.camera,
+                        config: SmartImagePickerConfig(
+                          onRequestPermission: (_, __) async => false,
+                          onError: (err) => capturedError = err,
+                        ),
+                      );
+                    },
+                    child: const Text('Pick'),
+                  ),
+                ),
           ),
         ),
       );
@@ -246,26 +251,31 @@ void main() {
       expect(capturedError?.code, SmartImageErrorCode.permissionDenied);
     });
 
-    testWidgets('returns null when user cancels cropping without compressing',
-        (tester) async {
-      sourceAdapter.nextSingle = XFile.fromData(_kSamplePngBytes, name: 'a.png');
+    testWidgets('returns null when user cancels cropping without compressing', (
+      tester,
+    ) async {
+      sourceAdapter.nextSingle = XFile.fromData(
+        _kSamplePngBytes,
+        name: 'a.png',
+      );
       cropAdapter.returnNullOnCrop = true;
 
       SmartPickedImage? result;
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  result = await picker.pickImage(
-                    context,
-                    source: SmartImageSource.gallery,
-                  );
-                },
-                child: const Text('Pick'),
-              ),
-            ),
+            builder:
+                (context) => Scaffold(
+                  body: ElevatedButton(
+                    onPressed: () async {
+                      result = await picker.pickImage(
+                        context,
+                        source: SmartImageSource.gallery,
+                      );
+                    },
+                    child: const Text('Pick'),
+                  ),
+                ),
           ),
         ),
       );
@@ -293,22 +303,23 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  result = await picker.pickImage(
-                    context,
-                    source: SmartImageSource.gallery,
-                    config: SmartImagePickerConfig(
-                      enableCrop: false,
-                      maxFileSizeBytes: 100,
-                      onError: (err) => capturedError = err,
-                    ),
-                  );
-                },
-                child: const Text('Pick'),
-              ),
-            ),
+            builder:
+                (context) => Scaffold(
+                  body: ElevatedButton(
+                    onPressed: () async {
+                      result = await picker.pickImage(
+                        context,
+                        source: SmartImageSource.gallery,
+                        config: SmartImagePickerConfig(
+                          enableCrop: false,
+                          maxFileSizeBytes: 100,
+                          onError: (err) => capturedError = err,
+                        ),
+                      );
+                    },
+                    child: const Text('Pick'),
+                  ),
+                ),
           ),
         ),
       );
@@ -320,35 +331,41 @@ void main() {
       expect(capturedError?.code, SmartImageErrorCode.fileTooLarge);
     });
 
-    test('pickMultipleImages handles limit <= 0, limit == 1, and limit >= 2',
-        () async {
-      expect(await picker.pickMultipleImages(limit: 0), isEmpty);
-      expect(await picker.pickMultipleImages(limit: -3), isEmpty);
-      expect(sourceAdapter.pickImageCalls, 0);
-      expect(sourceAdapter.pickMultiImageCalls, 0);
+    test(
+      'pickMultipleImages handles limit <= 0, limit == 1, and limit >= 2',
+      () async {
+        expect(await picker.pickMultipleImages(limit: 0), isEmpty);
+        expect(await picker.pickMultipleImages(limit: -3), isEmpty);
+        expect(sourceAdapter.pickImageCalls, 0);
+        expect(sourceAdapter.pickMultiImageCalls, 0);
 
-      // limit == 1 uses single pickImage safely
-      sourceAdapter.nextSingle = XFile.fromData(_kSamplePngBytes, name: 'one.jpg');
-      final oneResult = await picker.pickMultipleImages(limit: 1);
-      expect(oneResult, hasLength(1));
-      expect(sourceAdapter.pickImageCalls, 1);
-      expect(sourceAdapter.pickMultiImageCalls, 0);
+        // limit == 1 uses single pickImage safely
+        sourceAdapter.nextSingle = XFile.fromData(
+          _kSamplePngBytes,
+          name: 'one.jpg',
+        );
+        final oneResult = await picker.pickMultipleImages(limit: 1);
+        expect(oneResult, hasLength(1));
+        expect(sourceAdapter.pickImageCalls, 1);
+        expect(sourceAdapter.pickMultiImageCalls, 0);
 
-      // limit == 2 enforces cap even if platform returns more
-      sourceAdapter.nextMulti = [
-        XFile.fromData(_kSamplePngBytes, name: '1.jpg'),
-        XFile.fromData(_kSamplePngBytes, name: '2.jpg'),
-        XFile.fromData(_kSamplePngBytes, name: '3.jpg'),
-      ];
-      final multiResult = await picker.pickMultipleImages(limit: 2);
-      expect(multiResult, hasLength(2));
-      expect(sourceAdapter.pickMultiImageCalls, 1);
-      expect(sourceAdapter.lastLimit, 2);
-      expect(compressAdapter.compressCalls, 3);
-    });
+        // limit == 2 enforces cap even if platform returns more
+        sourceAdapter.nextMulti = [
+          XFile.fromData(_kSamplePngBytes, name: '1.jpg'),
+          XFile.fromData(_kSamplePngBytes, name: '2.jpg'),
+          XFile.fromData(_kSamplePngBytes, name: '3.jpg'),
+        ];
+        final multiResult = await picker.pickMultipleImages(limit: 2);
+        expect(multiResult, hasLength(2));
+        expect(sourceAdapter.pickMultiImageCalls, 1);
+        expect(sourceAdapter.lastLimit, 2);
+        expect(compressAdapter.compressCalls, 3);
+      },
+    );
 
-    testWidgets('pickImageAsBase64 returns data URI and raw base64',
-        (tester) async {
+    testWidgets('pickImageAsBase64 returns data URI and raw base64', (
+      tester,
+    ) async {
       sourceAdapter.nextSingle = XFile.fromData(
         _kSamplePngBytes,
         name: 'thumb.jpg',
@@ -361,24 +378,25 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  dataUri = await picker.pickImageAsBase64(
-                    context,
-                    source: SmartImageSource.gallery,
-                    config: SmartImagePickerConfig.thumbnail(),
-                  );
-                  rawBase64 = await picker.pickImageAsBase64(
-                    context,
-                    source: SmartImageSource.gallery,
-                    asDataUri: false,
-                    config: SmartImagePickerConfig.thumbnail(),
-                  );
-                },
-                child: const Text('Base64'),
-              ),
-            ),
+            builder:
+                (context) => Scaffold(
+                  body: ElevatedButton(
+                    onPressed: () async {
+                      dataUri = await picker.pickImageAsBase64(
+                        context,
+                        source: SmartImageSource.gallery,
+                        config: SmartImagePickerConfig.thumbnail(),
+                      );
+                      rawBase64 = await picker.pickImageAsBase64(
+                        context,
+                        source: SmartImageSource.gallery,
+                        asDataUri: false,
+                        config: SmartImagePickerConfig.thumbnail(),
+                      );
+                    },
+                    child: const Text('Base64'),
+                  ),
+                ),
           ),
         ),
       );
@@ -399,14 +417,16 @@ void main() {
 
   group('DeviceImageCompressAdapter cleanup & Widgets', () {
     test('clearTempFiles deletes only smart_picker_ prefixed files', () async {
-      final tempDir = await Directory.systemTemp.createTemp('smart_picker_test_');
+      final tempDir = await Directory.systemTemp.createTemp(
+        'smart_picker_test_',
+      );
       try {
-        final managed1 =
-            File('${tempDir.path}/${smartImageTempFilePrefix}1.jpg')
-              ..writeAsBytesSync([1, 2, 3]);
-        final managed2 =
-            File('${tempDir.path}/${smartImageTempFilePrefix}2.webp')
-              ..writeAsBytesSync([4, 5, 6]);
+        final managed1 = File(
+          '${tempDir.path}/${smartImageTempFilePrefix}1.jpg',
+        )..writeAsBytesSync([1, 2, 3]);
+        final managed2 = File(
+          '${tempDir.path}/${smartImageTempFilePrefix}2.webp',
+        )..writeAsBytesSync([4, 5, 6]);
         final unrelated = File('${tempDir.path}/keep_me.jpg')
           ..writeAsBytesSync([7, 8, 9]);
 
@@ -426,8 +446,9 @@ void main() {
       }
     });
 
-    testWidgets('SmartPickedImagePreview renders bytes, badge, and actions',
-        (tester) async {
+    testWidgets('SmartPickedImagePreview renders bytes, badge, and actions', (
+      tester,
+    ) async {
       var removed = false;
       var cropped = false;
       final image = SmartPickedImage(
@@ -469,22 +490,25 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Scaffold(
-              body: ElevatedButton(
-                onPressed: () async {
-                  chosen = await SmartImageSourceSheet.show(
-                    context,
-                    style: SmartImageSheetStyle(
-                      customBuilder: (_, onSelect) => ElevatedButton(
-                        onPressed: () => onSelect(SmartImageSource.camera),
-                        child: const Text('Custom Camera Trigger'),
-                      ),
-                    ),
-                  );
-                },
-                child: const Text('Open'),
-              ),
-            ),
+            builder:
+                (context) => Scaffold(
+                  body: ElevatedButton(
+                    onPressed: () async {
+                      chosen = await SmartImageSourceSheet.show(
+                        context,
+                        style: SmartImageSheetStyle(
+                          customBuilder:
+                              (_, onSelect) => ElevatedButton(
+                                onPressed:
+                                    () => onSelect(SmartImageSource.camera),
+                                child: const Text('Custom Camera Trigger'),
+                              ),
+                        ),
+                      );
+                    },
+                    child: const Text('Open'),
+                  ),
+                ),
           ),
         ),
       );

@@ -44,10 +44,7 @@ class SmartImageSourceSheet extends StatelessWidget {
           return style.customBuilder!(sheetContext, handleSelect);
         }
 
-        return SmartImageSourceSheet(
-          style: style,
-          onSelect: handleSelect,
-        );
+        return SmartImageSourceSheet(style: style, onSelect: handleSelect);
       },
     );
   }
@@ -56,9 +53,11 @@ class SmartImageSourceSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final cameraBg = style.cameraBackgroundColor ??
+    final cameraBg =
+        style.cameraBackgroundColor ??
         style.cameraColor.withValues(alpha: isDark ? 0.18 : 0.08);
-    final galleryBg = style.galleryBackgroundColor ??
+    final galleryBg =
+        style.galleryBackgroundColor ??
         style.galleryColor.withValues(alpha: isDark ? 0.18 : 0.08);
 
     return SafeArea(
@@ -80,7 +79,8 @@ class SmartImageSourceSheet extends StatelessWidget {
             ],
             Text(
               style.title,
-              style: style.titleStyle ??
+              style:
+                  style.titleStyle ??
                   theme.textTheme.titleLarge?.copyWith(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -92,7 +92,8 @@ class SmartImageSourceSheet extends StatelessWidget {
               Text(
                 style.subtitle!,
                 textAlign: TextAlign.center,
-                style: style.subtitleStyle ??
+                style:
+                    style.subtitleStyle ??
                     theme.textTheme.bodyMedium?.copyWith(
                       color: theme.textTheme.bodySmall?.color,
                     ),
@@ -176,8 +177,8 @@ class _SourceOptionCard extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: labelStyle ??
-                    const TextStyle(fontWeight: FontWeight.w600),
+                style:
+                    labelStyle ?? const TextStyle(fontWeight: FontWeight.w600),
               ),
             ],
           ),

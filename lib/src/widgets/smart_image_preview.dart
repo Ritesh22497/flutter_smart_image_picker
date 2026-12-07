@@ -53,9 +53,10 @@ class SmartPickedImagePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget imageWidget = _buildImage();
-    final Widget clipped = isCircular
-        ? ClipOval(child: imageWidget)
-        : ClipRRect(borderRadius: borderRadius, child: imageWidget);
+    final Widget clipped =
+        isCircular
+            ? ClipOval(child: imageWidget)
+            : ClipRRect(borderRadius: borderRadius, child: imageWidget);
 
     return SizedBox(
       width: width,
@@ -93,8 +94,7 @@ class SmartPickedImagePreview extends StatelessWidget {
               left: 6,
               bottom: 6,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.65),
                   borderRadius: BorderRadius.circular(20),
@@ -116,30 +116,15 @@ class SmartPickedImagePreview extends StatelessWidget {
 
   Widget _buildImage() {
     if (image.bytes != null) {
-      return Image.memory(
-        image.bytes!,
-        width: width,
-        height: height,
-        fit: fit,
-      );
+      return Image.memory(image.bytes!, width: width, height: height, fit: fit);
     }
 
     final file = image.file;
     if (!kIsWeb && file != null) {
-      return Image.file(
-        file,
-        width: width,
-        height: height,
-        fit: fit,
-      );
+      return Image.file(file, width: width, height: height, fit: fit);
     }
 
-    return Image.network(
-      image.path,
-      width: width,
-      height: height,
-      fit: fit,
-    );
+    return Image.network(image.path, width: width, height: height, fit: fit);
   }
 
   String _formatSize(int bytes) {

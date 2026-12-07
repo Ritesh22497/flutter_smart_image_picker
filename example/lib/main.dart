@@ -12,10 +12,7 @@ class SmartImagePickerExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Smart Image Picker Demo',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       home: const PickerDemoScreen(),
     );
   }
@@ -93,9 +90,10 @@ class _PickerDemoScreenState extends State<PickerDemoScreen> {
     );
     if (dataUri != null && mounted) {
       setState(() {
-        _base64Preview = dataUri.length > 90
-            ? '${dataUri.substring(0, 90)}... (${dataUri.length} chars)'
-            : dataUri;
+        _base64Preview =
+            dataUri.length > 90
+                ? '${dataUri.substring(0, 90)}... (${dataUri.length} chars)'
+                : dataUri;
       });
     }
   }
@@ -107,9 +105,9 @@ class _PickerDemoScreenState extends State<PickerDemoScreen> {
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -132,16 +130,16 @@ class _PickerDemoScreenState extends State<PickerDemoScreen> {
             children: [
               _avatar != null
                   ? SmartPickedImagePreview(
-                      image: _avatar!,
-                      width: 84,
-                      height: 84,
-                      isCircular: true,
-                      onRemove: () => setState(() => _avatar = null),
-                    )
+                    image: _avatar!,
+                    width: 84,
+                    height: 84,
+                    isCircular: true,
+                    onRemove: () => setState(() => _avatar = null),
+                  )
                   : const CircleAvatar(
-                      radius: 42,
-                      child: Icon(Icons.person, size: 36),
-                    ),
+                    radius: 42,
+                    child: Icon(Icons.person, size: 36),
+                  ),
               const SizedBox(width: 16),
               Expanded(
                 child: FilledButton.icon(

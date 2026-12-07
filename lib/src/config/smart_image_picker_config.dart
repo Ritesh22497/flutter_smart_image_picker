@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../models/smart_image_models.dart';
 
 /// Custom builder signature for replacing the default source picker sheet.
-typedef SmartImageSourceSheetBuilder = Widget Function(
-  BuildContext context,
-  void Function(SmartImageSource source) onSelect,
-);
+typedef SmartImageSourceSheetBuilder =
+    Widget Function(
+      BuildContext context,
+      void Function(SmartImageSource source) onSelect,
+    );
 
 /// Visual styling options for the built-in Camera / Gallery bottom sheet.
 @immutable
@@ -267,7 +268,7 @@ class SmartImagePickerConfig {
   /// Return `true` to proceed or `false` to abort cleanly with
   /// [SmartImageErrorCode.permissionDenied].
   final Future<bool> Function(BuildContext context, SmartImageSource source)?
-      onRequestPermission;
+  onRequestPermission;
 
   /// Optional error callback triggered whenever picking, cropping,
   /// compression, or size validation fails.
@@ -291,16 +292,16 @@ class SmartImagePickerConfig {
     this.cropperStyle = const SmartImageCropperStyle(),
     this.onRequestPermission,
     this.onError,
-  })  : assert(maxWidth > 0, 'maxWidth must be greater than 0'),
-        assert(maxHeight > 0, 'maxHeight must be greater than 0'),
-        assert(
-          compressQuality >= 1 && compressQuality <= 100,
-          'compressQuality must be between 1 and 100',
-        ),
-        assert(
-          initialPickQuality >= 1 && initialPickQuality <= 100,
-          'initialPickQuality must be between 1 and 100',
-        );
+  }) : assert(maxWidth > 0, 'maxWidth must be greater than 0'),
+       assert(maxHeight > 0, 'maxHeight must be greater than 0'),
+       assert(
+         compressQuality >= 1 && compressQuality <= 100,
+         'compressQuality must be between 1 and 100',
+       ),
+       assert(
+         initialPickQuality >= 1 && initialPickQuality <= 100,
+         'initialPickQuality must be between 1 and 100',
+       );
 
   /// Preset for circular profile avatars (1:1, 512x512, quality 85).
   factory SmartImagePickerConfig.avatar({
@@ -313,7 +314,7 @@ class SmartImagePickerConfig {
       toolbarTitle: 'Crop Profile Photo',
     ),
     Future<bool> Function(BuildContext context, SmartImageSource source)?
-        onRequestPermission,
+    onRequestPermission,
     void Function(SmartImagePickerException error)? onError,
   }) {
     return SmartImagePickerConfig(
@@ -341,7 +342,7 @@ class SmartImagePickerConfig {
       toolbarTitle: 'Crop Cover Image',
     ),
     Future<bool> Function(BuildContext context, SmartImageSource source)?
-        onRequestPermission,
+    onRequestPermission,
     void Function(SmartImagePickerException error)? onError,
   }) {
     return SmartImagePickerConfig(
@@ -365,7 +366,7 @@ class SmartImagePickerConfig {
     SmartImageSheetStyle sheetStyle = const SmartImageSheetStyle(),
     SmartImageCropperStyle cropperStyle = const SmartImageCropperStyle(),
     Future<bool> Function(BuildContext context, SmartImageSource source)?
-        onRequestPermission,
+    onRequestPermission,
     void Function(SmartImagePickerException error)? onError,
   }) {
     return SmartImagePickerConfig(
@@ -392,7 +393,7 @@ class SmartImagePickerConfig {
     SmartImageSheetStyle sheetStyle = const SmartImageSheetStyle(),
     SmartImageCropperStyle cropperStyle = const SmartImageCropperStyle(),
     Future<bool> Function(BuildContext context, SmartImageSource source)?
-        onRequestPermission,
+    onRequestPermission,
     void Function(SmartImagePickerException error)? onError,
   }) {
     return SmartImagePickerConfig(
@@ -434,7 +435,7 @@ class SmartImagePickerConfig {
     SmartImageSheetStyle? sheetStyle,
     SmartImageCropperStyle? cropperStyle,
     Future<bool> Function(BuildContext context, SmartImageSource source)?
-        onRequestPermission,
+    onRequestPermission,
     void Function(SmartImagePickerException error)? onError,
   }) {
     return SmartImagePickerConfig(
