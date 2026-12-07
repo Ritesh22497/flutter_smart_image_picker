@@ -1,3 +1,4 @@
+# pub.dev: https://pub.dev/packages/flutter_smart_image_picker
 name: flutter_smart_image_picker
 description: "A customizable Flutter package for smart image picking, cropping, compression, resizing, multi-image selection, and Base64 conversion."
 version: 0.1.0

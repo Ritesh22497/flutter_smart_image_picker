@@ -1,5 +1,9 @@
 # flutter_smart_image_picker
 
+[![pub package](https://img.shields.io/pub/v/flutter_smart_image_picker.svg)](https://pub.dev/packages/flutter_smart_image_picker)
+
+**pub.dev:** https://pub.dev/packages/flutter_smart_image_picker
+
 A customizable, production-ready Flutter package for smart image picking, cropping, compression, resizing, multi-image selection, and Base64 conversion — extracted as a reusable module from *The Eminent News* (`ten`).
 
 ## Features
@@ -16,6 +20,21 @@ A customizable, production-ready Flutter package for smart image picking, croppi
 - **Base64 & Data URI Export**: `pickImageAsBase64()` and `SmartPickedImage.toDataUri()` for rich HTML editors and API payloads.
 - **Validation & Hooks**: `maxFileSizeBytes` validation, pluggable `onRequestPermission` hook, structured `onError` callbacks, and `SmartPickedImagePreview` widget.
 - **Drop-in `CustomImagePicker` Facade**: Compatible static methods (`pickAndProcessImage`, `pickMultipleImages`) for quick migration from `ten`.
+
+## Installation
+
+Add `flutter_smart_image_picker` from [pub.dev](https://pub.dev/packages/flutter_smart_image_picker):
+
+```yaml
+dependencies:
+  flutter_smart_image_picker: ^0.1.0
+```
+
+Or run:
+
+```bash
+flutter pub add flutter_smart_image_picker
+```
 
 ## Platform Setup
 
